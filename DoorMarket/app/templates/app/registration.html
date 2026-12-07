@@ -1,0 +1,18 @@
+{% extends "app/layout.html" %}
+{% load staticfiles %}
+
+{% block content %}
+    <h2>Регистрация пользователя</h2>
+    <p>После регистрации вы получаете роль клиента и можете собирать корзину.</p>
+    {# ЛР 3 / практикум 6: UserCreationForm и дополнительная проверка в registration.js. #}
+    <form id="registration-form" method="POST"> {% csrf_token %}
+    <div>
+        {{ regform.as_p }}
+        <button type="submit" class="save btn btn-default">Зарегистрировать</button>
+    </div>
+    </form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'app/scripts/registration.js' %}" defer></script>
+{% endblock %}

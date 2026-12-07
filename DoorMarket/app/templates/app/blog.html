@@ -1,0 +1,25 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>{{ title }}</h2>
+{# ЛР 4 / практикум 8: краткое содержание и ссылка на публикацию по её ID. #}
+{% for post in posts %}
+<article class="news-teaser">
+    <h3>{{ post.title }}</h3>
+    <p class="posted">{{ post.posted }}</p>
+    <a class="news-summary" href="{% url 'blogpost' parametr=post.id %}">
+        <span>{{ post.description }}</span>
+        <span class="btn btn-default">Читать далее</span>
+    </a>
+    {% if user.is_superuser %}
+    <p>
+        <a class="btn btn-default btn-sm" href="{% url 'editpost' parametr=post.id %}">Изменить</a>
+        <a class="btn btn-default btn-sm" href="{% url 'deletepost' parametr=post.id %}">Удалить</a>
+    </p>
+    {% endif %}
+</article>
+{% empty %}
+<p>Статей пока нет.</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+{# Практикум 10: HTML5 video воспроизводит два ролика из MEDIA_ROOT. #}
+<h2>{{ title }}</h2>
+<p>Два коротких ролика по теме салона: межкомнатная дверь и входной блок. Формат mp4, длительность меньше минуты.</p>
+
+<div class="video-block">
+    <h3>Межкомнатная дверь в квартире</h3>
+    <video width="640" height="360" controls preload="metadata" poster="{{ MEDIA_URL }}poster1.jpg">
+        <source src="{{ MEDIA_URL }}video1.mp4" type="video/mp4" />
+        Тег video не поддерживается вашим браузером
+        <a href="{{ MEDIA_URL }}video1.mp4">Скачайте видео</a>
+    </video>
+</div>
+
+<div class="video-block">
+    <h3>Входная дверь загородного дома</h3>
+    <video width="640" height="360" controls preload="metadata" poster="{{ MEDIA_URL }}poster2.jpg">
+        <source src="{{ MEDIA_URL }}video2.mp4" type="video/mp4" />
+        Тег video не поддерживается вашим браузером
+        <a href="{{ MEDIA_URL }}video2.mp4">Скачайте видео</a>
+    </video>
+</div>
+{% endblock %}

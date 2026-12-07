@@ -1,0 +1,39 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<h2>{{ post_1.title }}</h2>
+<p class="posted">{{ post_1.posted }}{% if post_1.author %} · {{ post_1.author }}{% endif %}</p>
+
+{# ЛР 6 / практикум 10: загруженное изображение перед текстом статьи. #}
+{% if post_1.image and post_1.image.name != 'temp.jpg' %}
+<img class="post-image" src="{{ post_1.image.url }}" alt="Иллюстрация к статье «{{ post_1.title }}»" />
+{% endif %}
+
+<p>{{ post_1.content|linebreaksbr }}</p>
+
+{# ЛР 5 / практикум 9: форму комментария видят только вошедшие пользователи. #}
+{% if user.is_authenticated %}
+    <h3>Добавить комментарий</h3>
+    <form method="POST">{% csrf_token %}
+    <div>
+        {{ form.as_p }}
+        <button type="submit" class="save btn btn-default">Отправить комментарий</button>
+    </div>
+    </form>
+{% else %}
+    <p><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Войдите</a>, чтобы оставить комментарий.</p>
+{% endif %}
+
+{% for comment in comments %}
+<div class="comment-card">
+    <h5>{{ comment.author }}</h5>
+    <p class="comment-date">{{ comment.date }}</p>
+    <p>{{ comment.text|linebreaksbr }}</p>
+</div>
+{% endfor %}
+
+{# ЛР 4 / практикум 8: ссылка возвращает к ленте блога. #}
+<p><a class="btn btn-default" href="{% url 'blog' %}">Назад</a></p>
+
+{% endblock %}

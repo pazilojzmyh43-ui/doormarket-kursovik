@@ -1,0 +1,119 @@
+{% extends "app/layout.html" %}
+{% load staticfiles %}
+
+{% block content %}
+
+{# СР по теме 8: три тематических изображения из static и управление в carousel.js. #}
+<section id="myCarousel" class="carousel" aria-label="Подборки дверей" data-carousel data-interval="6000">
+    <div class="carousel-inner" id="banner-slides">
+        <div class="item active">
+            <img src="{% static 'app/content/banner1.jpg' %}" alt="Светлая межкомнатная дверь" class="img-responsive" />
+            <div class="carousel-caption">
+                <p>
+                    Межкомнатные двери в салоне DoorMarket
+                    <a class="btn btn-default" href="{% if categories %}{% url 'catalog_items' parametr=categories.0.id %}{% else %}{% url 'catalog' %}{% endif %}">Читать далее</a>
+                </p>
+            </div>
+        </div>
+        <div class="item">
+            <img src="{% static 'app/content/banner2.jpg' %}" alt="Входная дверь со стальным полотном" class="img-responsive" />
+            <div class="carousel-caption">
+                <p>
+                    Входные двери со стальным полотном
+                    <a class="btn btn-default" href="{% if categories|length > 1 %}{% url 'catalog_items' parametr=categories.1.id %}{% else %}{% url 'catalog' %}{% endif %}">Читать далее</a>
+                </p>
+            </div>
+        </div>
+        <div class="item">
+            <img src="{% static 'app/content/banner3.jpg' %}" alt="Раздвижная дверная система" class="img-responsive" />
+            <div class="carousel-caption">
+                <p>
+                    Раздвижные системы, когда проём узкий
+                    <a class="btn btn-default" href="{% if categories|length > 2 %}{% url 'catalog_items' parametr=categories.2.id %}{% else %}{% url 'catalog' %}{% endif %}">Читать далее</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="carousel-tools" data-carousel-controls hidden>
+        <button type="button" class="btn btn-default" data-carousel-step="-1" aria-controls="banner-slides">Назад</button>
+        <button type="button" class="carousel-dot" data-carousel-slide="0" aria-label="Межкомнатные двери" aria-current="true"></button>
+        <button type="button" class="carousel-dot" data-carousel-slide="1" aria-label="Входные двери"></button>
+        <button type="button" class="carousel-dot" data-carousel-slide="2" aria-label="Раздвижные двери"></button>
+        <button type="button" class="btn btn-default" data-carousel-step="1" aria-controls="banner-slides">Далее</button>
+        <button type="button" class="btn btn-default" data-carousel-play>Пауза</button>
+    </div>
+</section>
+
+<div class="row hero-row">
+    <div class="col-md-3">
+        <img class="home-logo" src="{% static 'app/content/logo.svg' %}" alt="Логотип DoorMarket" />
+    </div>
+    <div class="col-md-9">
+        <h1>DoorMarket</h1>
+        <p class="lead">Салон дверей в Пскове: межкомнатные, входные и раздвижные полотна с замером, доставкой и установкой.</p>
+        <p>В зале можно открыть образец, сравнить покрытие и сразу положить модель в заказ. Цены на сайте берутся из каталога базы данных.</p>
+    </div>
+</div>
+
+{% if carousel_products %}
+<h2 id="featured-products">Товары из каталога</h2>
+<section id="productCarousel" class="carousel" aria-labelledby="featured-products" data-carousel data-interval="7500">
+    <div class="carousel-inner" id="product-slides">
+        {% for product in carousel_products %}
+        <div class="item {% if forloop.first %}active{% endif %}">
+            <a href="{% url 'catalog_item' parametr=product.id %}">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-responsive" />
+            </a>
+            <div class="carousel-caption">
+                <p>
+                    {{ product.name }} — {{ product.price|floatformat:0 }} ₽
+                    <a class="btn btn-default" href="{% url 'catalog_item' parametr=product.id %}">Подробнее</a>
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="carousel-tools" data-carousel-controls hidden>
+        <button type="button" class="btn btn-default" data-carousel-step="-1" aria-controls="product-slides">Назад</button>
+        {% for product in carousel_products %}
+        <button type="button" class="carousel-dot" data-carousel-slide="{{ forloop.counter0 }}" aria-label="{{ product.name }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+        {% endfor %}
+        <button type="button" class="btn btn-default" data-carousel-step="1" aria-controls="product-slides">Далее</button>
+        <button type="button" class="btn btn-default" data-carousel-play>Пауза</button>
+    </div>
+</section>
+{% endif %}
+
+<h2>Последние новости</h2>
+{% for post in posts %}
+<div class="news-teaser">
+    <h3>{{ post.title }}</h3>
+    <p class="posted">{{ post.posted }}</p>
+    <p><a href="{% url 'blogpost' parametr=post.id %}">{{ post.description }}</a></p>
+</div>
+{% empty %}
+<p>Новостей пока нет.</p>
+{% endfor %}
+<p><a class="btn btn-default" href="{% url 'blog' %}">Все новости</a></p>
+
+<div class="row">
+    <div class="col-md-4">
+        <h2>Замер</h2>
+        <p>Выезд по Пскову в удобный день. Размеры проёма снимаем до заказа, чтобы полотно не пришлось подрезать на объекте.</p>
+    </div>
+    <div class="col-md-4">
+        <h2>Каталог</h2>
+        <p>Три раздела и пятнадцать моделей уже в базе. Карточку можно открыть и, если вы клиент, положить в корзину.</p>
+        <p><a class="btn btn-default" href="{% url 'catalog' %}">Открыть каталог</a></p>
+    </div>
+    <div class="col-md-4">
+        <h2>Установка</h2>
+        <p>Коробка, наличник и фурнитура ставятся в один выезд. Старые полотна вывозим по договорённости.</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'app/scripts/carousel.js' %}" defer></script>
+{% endblock %}
